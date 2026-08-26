@@ -1,0 +1,50 @@
+---
+import Vue from './Vue.astro';
+import Coin from './Coin.astro';
+
+interface Props {
+  scene?: string;
+  titre?: string;
+  meta?: string;
+  href?: string;
+  incline?: number;
+  class?: string;
+}
+const { scene = 'mer', titre, meta, href, incline = 0, class: klass = '' } = Astro.props;
+const Tag = href ? 'a' : 'div';
+---
+<Tag
+  class={`tirage ${href ? '' : 'tirage--fixe'} ${klass}`}
+  href={href}
+  style={incline ? `--incline:${incline}deg` : undefined}
+>
+  <div class="tirage__vue">
+    <Vue scene={scene} />
+    <Coin class="coin coin--hg" />
+    <Coin class="coin coin--bd" />
+  </div>
+  {(titre || meta) && (
+    <div class="tirage__legende">
+      {titre && <strong class="tirage__titre">{titre}</strong>}
+      {meta && <span class="tirage__meta chiffre">{meta}</span>}
+    </div>
+  )}
+  <slot />
+</Tag>
+
+<style>
+  .tirage { transform: rotate(var(--incline, 0deg)); text-decoration: none; color: inherit; display: block; }
+  a.tirage:hover { transform: rotate(var(--incline, 0deg)) translateY(-4px); }
+  a.tirage:focus-visible { outline-offset: 5px; }
+  .tirage__titre {
+    display: block;
+    font-family: var(--f-display);
+    font-size: 1.02rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--encre);
+    line-height: 1.25;
+  }
+  .tirage__meta { display: block; margin-top: 0.2rem; }
+  a.tirage:hover .tirage__titre { color: var(--ambre); }
+</style>

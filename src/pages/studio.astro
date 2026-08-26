@@ -1,0 +1,138 @@
+---
+import Base from '../layouts/Base.astro';
+import BandeDevis from '../components/BandeDevis.astro';
+import Tirage from '../components/Tirage.astro';
+import Icone from '../components/Icone.astro';
+import { FAITS } from '../data/site.js';
+
+/*
+ * ⚠ À COMPLÉTER AVEC DE VRAIS ÉLÉMENTS avant mise en ligne :
+ *   – prénoms, photos et mots des monteurs (section « Qui monte » ci-dessous) ;
+ *   – l'histoire réelle du studio (création, origine du nom, lieu) ;
+ *   – mentions légales et statut juridique.
+ * Rien de tout cela n'ayant été fourni, cette page s'en tient strictement
+ * aux faits confirmés : à distance, monteur dédié, +300 vidéos livrées.
+ * Aucune date de création, aucun effectif, aucune localisation n'est inventé.
+ */
+
+const PARTIS_PRIS = [
+  {
+    icone: 'monteur',
+    titre: 'Une personne, pas une plateforme',
+    texte:
+      "Votre monteur est votre interlocuteur direct. Il lit votre demande, regarde vos rushs et monte votre film. Il n'y a pas de ticket, pas de file d'attente, pas de « votre dossier a été transmis ».",
+  },
+  {
+    icone: 'coeur',
+    titre: "Des souvenirs, pas du contenu",
+    texte:
+      "Ce qui arrive chez nous est presque toujours irremplaçable : un voyage qu'on ne refera pas, un enfant qui a déjà changé, une demande en mariage filmée une seule fois. On monte en conséquence.",
+  },
+  {
+    icone: 'boussole',
+    titre: 'Le montage est une écriture',
+    texte:
+      "Un film n'est pas un assemblage de beaux plans. C'est un ordre, un rythme, des silences. C'est ce travail-là qu'on vous vend, pas un logiciel ni un filtre.",
+  },
+  {
+    icone: 'echange',
+    titre: "La distance ne doit rien coûter",
+    texte:
+      "Travailler à distance ne veut pas dire travailler froidement. Vous n'installez rien, vous ne vous déplacez pas, et vous parlez quand même à quelqu'un.",
+  },
+];
+---
+<Base
+  titre="Le studio"
+  description={`Studio Bobine est un studio de montage vidéo à distance : un monteur dédié, pas un service anonyme. Plus de ${FAITS.videosLivrees} vidéos livrées à des particuliers et des créateurs.`}
+>
+  <section class="tete">
+    <div class="page tete__in">
+      <div>
+        <h1 class="display">Un studio,<br />pas un service.</h1>
+        <p class="tete__sous">
+          Studio Bobine monte à distance les images de particuliers et de créateurs :
+          des voyages, des familles, des événements. Plus de {FAITS.videosLivrees} vidéos
+          sont déjà parties d'ici.
+        </p>
+        <p class="tete__sous">
+          Ce qui nous distingue tient en une phrase, et c'est aussi ce qui a fait le
+          nom : une bobine, ça se confie à quelqu'un. Pas à une interface.
+        </p>
+      </div>
+      <div class="tete__prints" aria-hidden="true">
+        <div class="tete__print tete__print--a"><Tirage scene="foret" incline={-2.4} /></div>
+        <div class="tete__print tete__print--b"><Tirage scene="nuit" incline={1.8} /></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bande bande--creme">
+    <div class="page">
+      <h2 class="titre-bande">Nos partis pris</h2>
+      <p class="plomb doux">
+        Quatre choix de fond, qui expliquent la plupart de nos décisions au quotidien.
+      </p>
+      <ul class="pp">
+        {PARTIS_PRIS.map((p, i) => (
+          <li data-monte style={`--retard:${i * 70}ms`}>
+            <span class="pp__marque" aria-hidden="true"><Icone nom={p.icone} taille={20} /></span>
+            <h3>{p.titre}</h3>
+            <p class="doux">{p.texte}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="bande">
+    <div class="page preuve-bloc">
+      <div>
+        <h2 class="titre-bande">Ce que ce chiffre veut dire</h2>
+        <p class="doux">
+          Plus de {FAITS.videosLivrees} vidéos livrées, ce n'est pas un volume de production :
+          c'est autant de fois où quelqu'un nous a confié des images qu'il ne pouvait pas
+          refilmer, et les a récupérées montées.
+        </p>
+        <a class="lien-fleche" href="/realisations">Voir ce qu'on en fait <Icone nom="fleche" taille={16} /></a>
+      </div>
+      <p class="tampon">
+        <strong>+{FAITS.videosLivrees}</strong>
+        <span>vidéos livrées</span>
+      </p>
+    </div>
+  </section>
+
+  <BandeDevis
+    titre="Confiez-nous la suite."
+    texte={`Un devis gratuit, une réponse sous ${FAITS.delaiDevis}, et un monteur qui vous répond en son nom.`}
+  />
+</Base>
+
+<style>
+  .tete { padding-block: var(--e8) var(--e7); }
+  .tete__in { display: grid; gap: var(--e7); align-items: center; }
+  .tete__sous { max-width: 33rem; margin-top: var(--e5); font-size: 1.08rem; color: var(--encre-doux); }
+
+  .tete__prints { position: relative; height: 17rem; }
+  .tete__print { position: absolute; width: 64%; }
+  .tete__print--a { top: 0; left: 0; z-index: 2; }
+  .tete__print--b { bottom: 0; right: 0; z-index: 1; }
+
+  .pp { list-style: none; padding: 0; margin-top: var(--e7); display: grid; gap: var(--e6); }
+  .pp li { padding-top: var(--e4); border-top: 1px solid var(--trait); }
+  .pp__marque { display: block; color: var(--ambre); margin-bottom: var(--e3); }
+  .pp h3 { margin-bottom: var(--e2); font-size: 1.08rem; }
+  .pp p { font-size: var(--t-sm); max-width: 30rem; }
+
+  .preuve-bloc { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e7); }
+  .preuve-bloc > div { flex: 1 1 24rem; }
+  .preuve-bloc p { max-width: 32rem; }
+  .preuve-bloc .lien-fleche { margin-top: var(--e5); }
+
+  @media (min-width: 62rem) {
+    .tete__in { grid-template-columns: 1.1fr 0.9fr; gap: var(--e8); }
+    .tete__prints { height: 24rem; }
+  }
+  @media (min-width: 46rem) { .pp { grid-template-columns: 1fr 1fr; gap: var(--e6) var(--e7); } }
+</style>

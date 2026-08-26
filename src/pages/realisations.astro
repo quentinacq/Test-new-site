@@ -1,0 +1,116 @@
+---
+import Base from '../layouts/Base.astro';
+import Tirage from '../components/Tirage.astro';
+import BandeDevis from '../components/BandeDevis.astro';
+import Icone from '../components/Icone.astro';
+import { FAITS, FORMATS } from '../data/site.js';
+import { PROJETS } from '../data/contenu.js';
+
+const parFormat = FORMATS.map((f) => ({
+  ...f,
+  projets: PROJETS.filter((p) => p.format === f.slug),
+})).filter((f) => f.projets.length > 0);
+---
+<Base
+  titre="Réalisations"
+  description={`Vlogs de voyage, souvenirs de famille, Reels & Shorts, road-trips, demandes en mariage, aftermovies : des montages réalisés à partir des rushs de nos clients. Plus de ${FAITS.videosLivrees} vidéos livrées.`}
+>
+  <section class="tete">
+    <div class="page">
+      <h1 class="display">Des rushs,<br />et ce qu'ils sont devenus.</h1>
+      <p class="tete__sous">
+        Chaque film part du même endroit : un dossier de fichiers bruts envoyé par quelqu'un
+        qui ne savait pas quoi en faire. Voici où ça arrive.
+      </p>
+      <nav class="ancres" aria-label="Formats de montage">
+        <ul>
+          {parFormat.map((f) => <li><a href={`#${f.slug}`}>{f.nom}</a></li>)}
+        </ul>
+      </nav>
+    </div>
+  </section>
+
+  {parFormat.map((f, idx) => (
+    <section class={`bande ${idx % 2 ? 'bande--creme' : ''}`} id={f.slug} aria-labelledby={`t-${f.slug}`}>
+      <div class="page">
+        <div class="fam__tete">
+          <h2 id={`t-${f.slug}`}>{f.nom}</h2>
+          <p class="doux">{f.resume}</p>
+        </div>
+        <ul class="galerie">
+          {f.projets.map((p, i) => (
+            <li data-monte style={`--retard:${i * 70}ms`}>
+              <figure class="fiche">
+                <Tirage scene={p.scene} incline={i % 2 ? 0.8 : -0.8} />
+                <figcaption class="fiche__legende">
+                  <span class="date-marge">{p.date} · {p.lieu}</span>
+                  <h3>{p.titre}</h3>
+                  <p class="doux">{p.note}</p>
+                  <p class="fiche__chiffres chiffre">{p.rushs} → {p.duree} de film</p>
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  ))}
+
+  <section class="bande">
+    <div class="page rappel">
+      <h2 class="titre-bande">Le vôtre n'est pas dans la liste ?</h2>
+      <p class="plomb doux">
+        Ces six familles couvrent l'essentiel de ce qu'on reçoit, mais elles ne sont pas des
+        cases fermées. Décrivez ce que vous avez filmé, on vous dira ce qu'on peut en faire.
+      </p>
+      <a class="btn btn--plein" href="/devis">
+        Décrire mon projet <Icone nom="fleche" taille={17} />
+      </a>
+    </div>
+  </section>
+
+  <BandeDevis
+    titre="Le prochain film part de vos fichiers."
+    texte={`Envoyez-nous ce que vous avez. Devis gratuit sous ${FAITS.delaiDevis}, livraison en ${FAITS.delaiLivraison}.`}
+  />
+</Base>
+
+<style>
+  .tete { padding-block: var(--e8) var(--e7); }
+  .tete__sous { max-width: 34rem; margin-top: var(--e5); font-size: 1.08rem; color: var(--encre-doux); }
+
+  .ancres { margin-top: var(--e6); }
+  .ancres ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    list-style: none;
+    padding: 0;
+  }
+  .ancres a {
+    display: inline-block;
+    padding: 0.45rem 0.85rem;
+    font-size: var(--t-xs);
+    font-weight: 500;
+    color: var(--encre-doux);
+    text-decoration: none;
+    border: 1px solid var(--trait);
+    border-radius: 99px;
+    transition: color 0.3s var(--ease), border-color 0.3s var(--ease), background-color 0.3s var(--ease);
+  }
+  .ancres a:hover { color: var(--ambre); border-color: var(--trait-ambre); background: var(--ambre-voile); }
+
+  .fam__tete { max-width: 34rem; margin-bottom: var(--e7); }
+  .fam__tete p { margin-top: var(--e3); }
+
+  .galerie { list-style: none; padding: 0; display: grid; gap: var(--e7); }
+  .fiche { display: grid; gap: var(--e4); }
+  .fiche__legende h3 { margin-top: 0.2rem; }
+  .fiche__legende p { margin-top: var(--e2); font-size: var(--t-sm); }
+  .fiche__chiffres { font-size: var(--t-xs); color: var(--encre-doux); }
+
+  .rappel p { margin-bottom: var(--e6); }
+
+  @media (min-width: 44rem) { .galerie { grid-template-columns: repeat(2, 1fr); gap: var(--e6); } }
+  @media (min-width: 68rem) { .galerie { grid-template-columns: repeat(3, 1fr); } }
+</style>

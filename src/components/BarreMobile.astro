@@ -1,0 +1,52 @@
+---
+import Icone from './Icone.astro';
+import { CONTACT_WHATSAPP_URL } from '../data/site.js';
+/** Le devis reste à portée de pouce sur toutes les pages, sur mobile. */
+---
+<div class="barre-mob">
+  <a class="barre-mob__wa" href={CONTACT_WHATSAPP_URL} rel="noopener noreferrer" target="_blank">
+    <Icone nom="whatsapp" taille={19} />
+    <span class="visuellement-cache">Nous écrire sur WhatsApp</span>
+  </a>
+  <a class="barre-mob__cta" href="/devis">Devis gratuit</a>
+</div>
+
+<style>
+  .barre-mob {
+    position: fixed;
+    z-index: 70;
+    left: 0; right: 0; bottom: 0;
+    display: flex;
+    gap: 0.55rem;
+    padding: 0.55rem 0.85rem calc(0.55rem + env(safe-area-inset-bottom));
+    background: color-mix(in srgb, var(--papier) 92%, transparent);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid var(--trait);
+  }
+  .barre-mob__wa {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    min-height: 3rem;
+    color: var(--encre);
+    border: 1px solid var(--trait-fort);
+    border-radius: var(--rayon);
+    text-decoration: none;
+  }
+  .barre-mob__wa:hover { color: var(--ambre); border-color: var(--ambre); }
+  .barre-mob__cta {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    min-height: 3rem;
+    background: var(--ambre);
+    color: var(--encre-blanc);
+    font-size: var(--t-sm);
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: var(--rayon);
+    box-shadow: var(--ombre-print);
+  }
+  .barre-mob__cta:hover { background: var(--ambre-sombre); }
+  @media (min-width: 60rem) { .barre-mob { display: none; } }
+</style>

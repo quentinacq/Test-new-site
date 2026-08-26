@@ -1,0 +1,115 @@
+---
+import '@fontsource-variable/fraunces';
+import '@fontsource-variable/instrument-sans';
+import '@fontsource-variable/caveat';
+import '../styles/global.css';
+
+import Entete from '../components/Entete.astro';
+import PiedDePage from '../components/PiedDePage.astro';
+import BarreMobile from '../components/BarreMobile.astro';
+import { FAITS, CONTACT } from '../data/site.js';
+
+interface Props {
+  titre: string;
+  description: string;
+  /** Chemin de l'image Open Graph, relatif à /public */
+  og?: string;
+}
+const { titre, description, og = '/og.png' } = Astro.props;
+
+const canonique = new URL(Astro.url.pathname, Astro.site ?? 'https://studiobobine.fr').href;
+const ogAbsolu = new URL(og, Astro.site ?? 'https://studiobobine.fr').href;
+const titreComplet = titre.includes('Studio Bobine') ? titre : `${titre} — Studio Bobine`;
+
+/* Données structurées : uniquement des faits confirmés. */
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: 'Studio Bobine',
+  description:
+    'Studio de montage vidéo à distance : vous envoyez vos rushs, un monteur dédié les monte en vidéo finale.',
+  url: Astro.site?.href ?? 'https://studiobobine.fr/',
+  email: CONTACT.email,
+  serviceType: 'Montage vidéo à distance',
+  areaServed: 'FR',
+  offers: {
+    '@type': 'Offer',
+    priceCurrency: 'EUR',
+    price: String(FAITS.prixDepart),
+    description: `Montage vidéo à partir de ${FAITS.prixDepart} €, livré en ${FAITS.delaiLivraison}.`,
+  },
+};
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titreComplet}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonique} />
+    <meta name="theme-color" content="#F7F2E9" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content="Studio Bobine" />
+    <meta property="og:title" content={titreComplet} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonique} />
+    <meta property="og:image" content={ogAbsolu} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={titreComplet} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogAbsolu} />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} is:inline />
+    <script is:inline>
+      /* Marque le document comme animable avant le premier rendu :
+         sans JS, le contenu reste visible et rien ne bouge. */
+      document.documentElement.classList.add('js');
+    </script>
+  </head>
+
+  <body>
+    <a class="saut-lien" href="#contenu">Aller au contenu</a>
+    <Entete />
+    <main id="contenu">
+      <slot />
+    </main>
+    <PiedDePage />
+    <BarreMobile />
+
+    <script>
+      const cibles = document.querySelectorAll('[data-monte]');
+      const bouge = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      if (bouge.matches || !('IntersectionObserver' in window)) {
+        cibles.forEach((c) => c.classList.add('vu'));
+      } else {
+        const obs = new IntersectionObserver(
+          (entrees) => {
+            entrees.forEach((e) => {
+              if (!e.isIntersecting) return;
+              e.target.classList.add('vu');
+              obs.unobserve(e.target);
+            });
+          },
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.12 },
+        );
+        cibles.forEach((c) => obs.observe(c));
+      }
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  /* La barre mobile ne doit jamais recouvrir la fin du pied de page. */
+  @media (max-width: 59.99rem) {
+    body { padding-bottom: 4.4rem; }
+  }
+</style>

@@ -1,0 +1,148 @@
+---
+import Icone from './Icone.astro';
+import { FAITS } from '../data/site.js';
+
+/** Le seul moment animé du site : l'itinéraire se trace quand on l'atteint.
+ *  Sans JS ou en mouvement réduit, le trait est simplement déjà là. */
+const ETAPES = [
+  {
+    icone: 'envoi',
+    titre: 'Vous envoyez vos rushs',
+    texte:
+      "Depuis votre téléphone ou votre ordinateur, tels quels. Rien à installer, rien à convertir, rien à trier au préalable.",
+  },
+  {
+    icone: 'horloge',
+    titre: `Votre devis arrive sous ${FAITS.delaiDevis}`,
+    texte:
+      "Gratuit et sans engagement. On vous dit ce que votre film coûte avant que vous ayez à décider quoi que ce soit.",
+  },
+  {
+    icone: 'monteur',
+    titre: 'Un monteur, le vôtre, s\'y met',
+    texte:
+      "La même personne du début à la fin. Elle regarde tout, vous pose les questions qu'il faut, et vous lui parlez directement.",
+  },
+  {
+    icone: 'film',
+    titre: `Votre film est livré en ${FAITS.delaiLivraison}`,
+    texte:
+      "Monté, rythmé, prêt à être regardé un dimanche soir ou envoyé à toute la famille.",
+  },
+];
+---
+<div class="itin">
+  <svg class="itin__route" viewBox="0 0 100 720" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path
+      class="itin__trait"
+      d="M50 8 C 22 108, 78 190, 50 292 S 20 470, 50 560 S 74 660, 50 712"
+      fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-dasharray="7 9"
+    />
+  </svg>
+
+  <ol class="itin__liste">
+    {ETAPES.map((e, i) => (
+      <li class="etape" data-monte style={`--retard:${i * 90}ms`}>
+        <div class="etape__pastille" aria-hidden="true">
+          <Icone nom={e.icone} taille={20} />
+        </div>
+        <div class="etape__mot">
+          <span class="etape__rang chiffre" aria-hidden="true">{i + 1}</span>
+          <h3>{e.titre}</h3>
+          <p class="doux">{e.texte}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+</div>
+
+<style>
+  .itin { position: relative; }
+
+  .itin__route {
+    position: absolute;
+    top: 2.5rem;
+    bottom: 2.5rem;
+    left: 1.42rem;
+    width: 3rem;
+    height: auto;
+    color: var(--trait-ambre);
+    pointer-events: none;
+  }
+
+  .itin__liste {
+    position: relative;
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--e7);
+  }
+
+  .etape { display: grid; grid-template-columns: auto 1fr; gap: var(--e5); align-items: start; }
+
+  .etape__pastille {
+    display: grid;
+    place-items: center;
+    width: 2.85rem;
+    height: 2.85rem;
+    color: var(--ambre);
+    background: var(--papier);
+    border: 1px solid var(--trait-ambre);
+    border-radius: 50%;
+    box-shadow: var(--ombre-print);
+  }
+
+  .etape__rang {
+    display: block;
+    font-family: var(--f-main);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--bleu);
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+  .etape__mot h3 { margin-bottom: var(--e2); }
+  .etape__mot p { max-width: 32rem; }
+
+  /* Le tracé : dessiné à l'arrivée, déjà présent sinon. */
+  :global(.js) .itin__trait {
+    stroke-dasharray: 1400;
+    stroke-dashoffset: 1400;
+  }
+  :global(.js) .itin.vu .itin__trait {
+    stroke-dasharray: 7 9;
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 1.6s var(--ease), stroke-dasharray 1.6s var(--ease);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .itin__trait { stroke-dasharray: 7 9; stroke-dashoffset: 0; }
+  }
+
+  @media (min-width: 48rem) {
+    .itin__route { left: 2.1rem; width: 4rem; }
+    .etape { gap: var(--e6); }
+    .etape__pastille { width: 4.2rem; height: 4.2rem; }
+  }
+</style>
+
+<script>
+  const itin = document.querySelector('.itin');
+  if (itin) {
+    const reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduit || !('IntersectionObserver' in window)) {
+      itin.classList.add('vu');
+    } else {
+      const o = new IntersectionObserver(
+        (es) => es.forEach((e) => {
+          if (!e.isIntersecting) return;
+          e.target.classList.add('vu');
+          o.unobserve(e.target);
+        }),
+        { threshold: 0.2 },
+      );
+      o.observe(itin);
+    }
+  }
+</script>

@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import Icone from '../components/Icone.astro';
+import Tirage from '../components/Tirage.astro';
+---
+<Base
+  titre="Page introuvable"
+  description="Cette page n'existe pas ou plus. Retrouvez les réalisations, la méthode et le devis gratuit de Studio Bobine."
+>
+  <section class="perdu">
+    <div class="page perdu__in">
+      <div>
+        <p class="date-marge">Erreur 404</p>
+        <h1>Ce plan n'est pas dans la bobine.</h1>
+        <p class="perdu__sous doux">
+          La page que vous cherchez a été déplacée, ou n'a jamais existé.
+          Reprenons depuis un endroit connu.
+        </p>
+        <div class="perdu__actions">
+          <a class="btn btn--plein" href="/">Retour à l'accueil <Icone nom="fleche" taille={17} /></a>
+          <a class="btn btn--trait" href="/realisations">Voir les réalisations</a>
+        </div>
+      </div>
+      <div class="perdu__print"><Tirage scene="montagne" incline={-2.5} /></div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .perdu { padding-block: var(--e9) var(--e10); }
+  .perdu__in { display: grid; gap: var(--e7); align-items: center; }
+  .perdu__in h1 { font-size: var(--t-h1); margin-top: var(--e2); }
+  .perdu__sous { max-width: 30rem; margin-top: var(--e4); }
+  .perdu__actions { display: flex; flex-wrap: wrap; gap: var(--e3); margin-top: var(--e6); }
+  @media (min-width: 56rem) { .perdu__in { grid-template-columns: 1.2fr 0.8fr; gap: var(--e8); } }
+</style>

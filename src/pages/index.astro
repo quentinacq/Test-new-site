@@ -1,0 +1,273 @@
+---
+import Base from '../layouts/Base.astro';
+import Tirage from '../components/Tirage.astro';
+import Itineraire from '../components/Itineraire.astro';
+import Temoignages from '../components/Temoignages.astro';
+import Faq from '../components/Faq.astro';
+import BandeDevis from '../components/BandeDevis.astro';
+import Icone from '../components/Icone.astro';
+import { FAITS, FORMATS } from '../data/site.js';
+import { PROJETS } from '../data/contenu.js';
+
+const vitrine = PROJETS.slice(0, 3);
+---
+<Base
+  titre="Studio Bobine — vos rushs deviennent un film"
+  description={`Studio de montage vidéo à distance. Vous envoyez vos rushs, un monteur dédié vous rend un film. À partir de ${FAITS.prixDepart} €, livré en ${FAITS.delaiLivraison}. Devis gratuit sous ${FAITS.delaiDevis}.`}
+>
+  <!-- ————— Ouverture ————— -->
+  <section class="hero">
+    <div class="page hero__in">
+      <div class="hero__mot">
+        <h1 class="display">Vous avez filmé le voyage.<br />Reste à en faire un film.</h1>
+        <p class="hero__sous">
+          Studio Bobine est un studio de montage vidéo à distance. Vous envoyez vos rushs —
+          bruts, en vrac, filmés au téléphone — et un monteur dédié vous rend un film que vous
+          aurez envie de montrer.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--plein" href="/devis">
+            Demander mon devis
+            <Icone nom="fleche" taille={17} />
+          </a>
+          <a class="btn btn--trait" href="/realisations">Voir des montages</a>
+        </div>
+        <p class="hero__note">
+          <svg class="hero__fleche" viewBox="0 0 56 34" aria-hidden="true" focusable="false">
+            <path d="M52 31C36 31 13 26 7 6" fill="none" stroke="currentColor"
+                  stroke-width="1.6" stroke-linecap="round" />
+            <path d="M3 16 7 5l11 4" fill="none" stroke="currentColor"
+                  stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span class="main">gratuit, réponse sous {FAITS.delaiDevis}</span>
+        </p>
+      </div>
+
+      <div class="hero__prints" aria-hidden="true">
+        <div class="hero__print hero__print--a"><Tirage scene="montagne" incline={-3} /></div>
+        <div class="hero__print hero__print--b"><Tirage scene="mer" incline={2.2} /></div>
+        <div class="hero__print hero__print--c"><Tirage scene="route" incline={-1.4} /></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ————— Le constat ————— -->
+  <section class="bande bande--creme">
+    <div class="page constat">
+      <h2 class="titre-bande">Le voyage est fini. Les images, elles, sont encore en vrac.</h2>
+      <div class="constat__texte">
+        <p>
+          Quatre cents vidéos dans la pellicule du téléphone. Une carte SD quelque part dans un
+          tiroir. Le dossier « à monter » qu'on ouvre une fois par an, et qu'on referme.
+          Ce n'est pas un manque de temps : monter, c'est un métier, et personne ne devrait avoir
+          à l'apprendre pour revoir ses propres vacances.
+        </p>
+        <p>
+          C'est exactement là qu'on intervient. Vous nous envoyez tout — y compris ce que vous
+          jugez raté, parce que c'est souvent là que sont les meilleurs moments. On en tire une
+          histoire, avec un début, un rythme et une fin.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ————— Ce qu'on monte ————— -->
+  <section class="bande">
+    <div class="page">
+      <h2 class="titre-bande">Ce qui passe entre nos mains</h2>
+      <p class="plomb doux">
+        Six formats, un même principe : vos images, remises dans l'ordre par quelqu'un dont
+        c'est le métier.
+      </p>
+      <ul class="formats">
+        {FORMATS.map((f, i) => (
+          <li data-monte style={`--retard:${i * 60}ms`}>
+            <Tirage
+              scene={f.scene}
+              titre={f.nom}
+              href={`/realisations#${f.slug}`}
+              incline={i % 2 ? 0.7 : -0.7}
+            >
+              <p class="formats__resume doux">{f.resume}</p>
+            </Tirage>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ————— La méthode ————— -->
+  <section class="bande bande--fonce">
+    <div class="page methode">
+      <div class="methode__intro">
+        <h2>Comment ça se passe</h2>
+        <p class="doux">
+          Tout est à distance, et vous n'installez rien. Quatre étapes, et une seule
+          personne en face de vous du début à la fin.
+        </p>
+        <a class="lien-fleche" href="/methode">
+          La méthode en détail <Icone nom="fleche" taille={16} />
+        </a>
+      </div>
+      <Itineraire />
+    </div>
+  </section>
+
+  <!-- ————— La preuve ————— -->
+  <section class="bande">
+    <div class="page preuve">
+      <div class="preuve__tete">
+        <div>
+          <h2 class="titre-bande">Ce qu'en disent ceux qui nous ont confié leurs rushs</h2>
+          <p class="plomb doux">
+            On ne monte pas des contenus : on monte les souvenirs de gens qui nous font
+            confiance pour ne pas les abîmer.
+          </p>
+        </div>
+        <p class="tampon">
+          <strong>+{FAITS.videosLivrees}</strong>
+          <span>vidéos livrées</span>
+        </p>
+      </div>
+      <Temoignages combien={4} />
+    </div>
+  </section>
+
+  <!-- ————— Le bulletin ————— -->
+  <section class="bande bande--creme">
+    <div class="page bulletin-bloc">
+      <div>
+        <h2 class="titre-bande">Ce que ça coûte, et en combien de temps</h2>
+        <p class="doux">
+          Pas de grille compliquée : le prix dépend de la durée finale, du volume de rushs et
+          du format. Le devis vous le dit précisément, avant que vous décidiez.
+        </p>
+        <a class="lien-fleche" href="/offres">Voir ce qui est compris <Icone nom="fleche" taille={16} /></a>
+      </div>
+
+      <dl class="bulletin">
+        <div><dt>Montage</dt><dd class="chiffre">à partir de {FAITS.prixDepart} €</dd></div>
+        <div><dt>Livraison</dt><dd class="chiffre">{FAITS.delaiLivraison}</dd></div>
+        <div><dt>Devis</dt><dd class="chiffre">gratuit, sous {FAITS.delaiDevis}</dd></div>
+        <div><dt>Engagement</dt><dd>aucun</dd></div>
+        <div><dt>Logiciel à installer</dt><dd>aucun</dd></div>
+        <div><dt>Interlocuteur</dt><dd>votre monteur, directement</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ————— Questions ————— -->
+  <section class="bande">
+    <div class="page questions">
+      <h2 class="titre-bande">Les questions qu'on nous pose</h2>
+      <Faq combien={4} />
+      <a class="lien-fleche" href="/offres#faq">Toutes les questions <Icone nom="fleche" taille={16} /></a>
+    </div>
+  </section>
+
+  <BandeDevis />
+</Base>
+
+<style>
+  /* ————— Ouverture ————— */
+  .hero { padding-block: var(--e8) var(--e9); overflow: hidden; }
+  .hero__in { display: grid; gap: var(--e8); }
+  .hero__sous { max-width: 33rem; margin-top: var(--e5); font-size: 1.09rem; color: var(--encre-doux); }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: var(--e3); margin-top: var(--e6); }
+  .hero__note { display: flex; align-items: center; gap: 0.4rem; margin-top: var(--e4); }
+  .hero__fleche { width: 50px; height: 30px; color: var(--trait-ambre); flex: none; margin-left: 0.9rem; }
+
+  .hero__prints { position: relative; height: 15rem; }
+  .hero__print { position: absolute; width: 63%; }
+  .hero__print--a { top: 0; left: 0; z-index: 3; }
+  .hero__print--b { top: 3.6rem; right: 0; z-index: 2; }
+  .hero__print--c { bottom: 0; left: 14%; z-index: 1; display: none; }
+
+  @media (min-width: 62rem) {
+    .hero__in { grid-template-columns: 1.18fr 0.82fr; align-items: center; gap: var(--e7); }
+    .hero__prints { height: 30rem; }
+    .hero__print { width: 57%; }
+    .hero__print--c { display: block; bottom: 0; left: 20%; }
+  }
+
+  /* ————— Constat ————— */
+  .constat { display: grid; gap: var(--e5); }
+  .constat__texte { display: grid; gap: var(--e4); max-width: 38rem; }
+  .constat__texte p { color: var(--encre-doux); }
+  @media (min-width: 56rem) {
+    .constat { grid-template-columns: 1fr 1fr; gap: var(--e8); align-items: start; }
+    .constat .titre-bande { margin-bottom: 0; }
+  }
+
+  /* ————— Formats ————— */
+  .formats {
+    list-style: none;
+    padding: 0;
+    margin-top: var(--e7);
+    display: grid;
+    gap: var(--e5);
+  }
+  .formats__resume {
+    padding: 0 0.15rem 0.9rem;
+    margin-top: -0.35rem;
+    font-size: var(--t-xs);
+    line-height: 1.5;
+  }
+  @media (min-width: 40rem) { .formats { grid-template-columns: repeat(2, 1fr); gap: var(--e6); } }
+  @media (min-width: 64rem) { .formats { grid-template-columns: repeat(3, 1fr); } }
+
+  /* ————— Méthode ————— */
+  .methode { display: grid; gap: var(--e7); }
+  .methode__intro p { max-width: 30rem; margin-top: var(--e4); }
+  .methode__intro .lien-fleche { margin-top: var(--e5); }
+  @media (min-width: 62rem) {
+    .methode { grid-template-columns: 0.85fr 1.15fr; gap: var(--e8); align-items: start; }
+    .methode__intro { position: sticky; top: 7rem; }
+  }
+
+  /* ————— Preuve ————— */
+  .preuve__tete {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--e6);
+    margin-bottom: var(--e7);
+  }
+  .preuve__tete > div { flex: 1 1 22rem; }
+  .preuve__tete .titre-bande { margin-bottom: var(--e4); }
+
+  /* ————— Bulletin ————— */
+  .bulletin-bloc { display: grid; gap: var(--e7); align-items: start; }
+  .bulletin-bloc .lien-fleche { margin-top: var(--e5); }
+  .bulletin-bloc p { max-width: 32rem; }
+  .bulletin {
+    padding: var(--e5) var(--e5) var(--e2);
+    background: var(--papier);
+    border: 1px solid var(--trait);
+    border-radius: var(--rayon);
+    box-shadow: var(--ombre-print);
+  }
+  .bulletin > div {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    padding-bottom: var(--e3);
+    margin-bottom: var(--e3);
+    border-bottom: 1px dotted var(--trait-fort);
+  }
+  .bulletin > div:last-child { border-bottom: 0; }
+  .bulletin dt { flex: none; font-size: var(--t-sm); color: var(--encre-doux); }
+  .bulletin dd {
+    margin-left: auto;
+    text-align: right;
+    font-family: var(--f-display);
+    font-size: 1.02rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+  @media (min-width: 56rem) { .bulletin-bloc { grid-template-columns: 1fr 1fr; gap: var(--e8); } }
+
+  /* ————— Questions ————— */
+  .questions .lien-fleche { margin-top: var(--e6); }
+</style>

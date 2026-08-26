@@ -1,0 +1,141 @@
+---
+import Marque from './Marque.astro';
+import { NAV } from '../data/site.js';
+const chemin = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+<header class="entete">
+  <div class="page entete__in">
+    <a class="marque" href="/" aria-label="Studio Bobine — accueil">
+      <Marque taille={30} />
+      <span class="marque__mot">Studio&nbsp;Bobine</span>
+    </a>
+
+    <nav class="nav-large" aria-label="Navigation principale">
+      <ul>
+        {NAV.map((l) => (
+          <li>
+            <a href={l.href} aria-current={chemin === l.href ? 'page' : undefined}>{l.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <a class="btn btn--plein entete__cta" href="/devis">Devis gratuit</a>
+
+    <details class="menu">
+      <summary aria-label="Ouvrir le menu">
+        <span class="menu__barres" aria-hidden="true"><i></i><i></i></span>
+      </summary>
+      <nav class="menu__nav" aria-label="Navigation mobile">
+        <ul>
+          {NAV.map((l) => (
+            <li><a href={l.href} aria-current={chemin === l.href ? 'page' : undefined}>{l.label}</a></li>
+          ))}
+          <li><a href="/devis">Devis gratuit</a></li>
+        </ul>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<style>
+  .entete {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    background: color-mix(in srgb, var(--papier) 88%, transparent);
+    backdrop-filter: saturate(1.4) blur(9px);
+    border-bottom: 1px solid var(--trait);
+  }
+  .entete__in {
+    display: flex;
+    align-items: center;
+    gap: var(--e5);
+    min-height: 4.4rem;
+  }
+  .marque {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--encre);
+    text-decoration: none;
+    margin-right: auto;
+  }
+  .marque svg { color: var(--ambre); transition: transform 0.6s var(--ease); }
+  .marque:hover svg { transform: rotate(72deg); }
+  .marque__mot {
+    font-family: var(--f-display);
+    font-size: 1.12rem;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    font-variation-settings: 'SOFT' 30, 'WONK' 1;
+  }
+
+  .nav-large { display: none; }
+  .nav-large ul { display: flex; gap: var(--e5); list-style: none; padding: 0; }
+  .nav-large a {
+    color: var(--encre-doux);
+    text-decoration: none;
+    font-size: var(--t-sm);
+    font-weight: 500;
+    padding-block: 0.4rem;
+    border-bottom: 1.5px solid transparent;
+    transition: color 0.3s var(--ease), border-color 0.3s var(--ease);
+  }
+  .nav-large a:hover { color: var(--encre); border-bottom-color: var(--trait-ambre); }
+  .nav-large a[aria-current='page'] { color: var(--encre); border-bottom-color: var(--ambre); }
+
+  .entete__cta { display: none; }
+
+  /* Menu mobile — <details> : clavier et sans-JS gratuits */
+  .menu { position: relative; }
+  .menu summary {
+    list-style: none;
+    display: grid;
+    place-items: center;
+    width: 2.9rem;
+    height: 2.9rem;
+    cursor: pointer;
+    border: 1px solid var(--trait-fort);
+    border-radius: var(--rayon);
+  }
+  .menu summary::-webkit-details-marker { display: none; }
+  .menu__barres { display: grid; gap: 5px; }
+  .menu__barres i {
+    display: block;
+    width: 17px;
+    height: 1.6px;
+    background: var(--encre);
+    transition: transform 0.4s var(--ease);
+  }
+  .menu[open] .menu__barres i:first-child { transform: translateY(3.3px) rotate(45deg); }
+  .menu[open] .menu__barres i:last-child { transform: translateY(-3.3px) rotate(-45deg); }
+  .menu__nav {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.6rem);
+    min-width: 13rem;
+    padding: 0.5rem;
+    background: var(--papier-creme);
+    border: 1px solid var(--trait);
+    border-radius: var(--rayon);
+    box-shadow: var(--ombre-lift);
+  }
+  .menu__nav ul { list-style: none; padding: 0; }
+  .menu__nav a {
+    display: block;
+    padding: 0.7rem 0.8rem;
+    color: var(--encre);
+    text-decoration: none;
+    font-size: var(--t-sm);
+    border-radius: 2px;
+  }
+  .menu__nav a:hover { background: var(--ambre-voile); color: var(--ambre); }
+  .menu__nav li:last-child a { color: var(--ambre); font-weight: 600; }
+
+  @media (min-width: 60rem) {
+    .nav-large { display: block; }
+    .entete__cta { display: inline-flex; min-height: 2.6rem; padding: 0.5rem 1.1rem; }
+    .menu { display: none; }
+  }
+</style>

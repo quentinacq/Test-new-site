@@ -1,0 +1,64 @@
+---
+import Icone from './Icone.astro';
+import { FAITS, CONTACT, CONTACT_WHATSAPP_URL } from '../data/site.js';
+interface Props { titre?: string; texte?: string; }
+const {
+  titre = 'Vos rushs dorment quelque part.',
+  texte = `Dites-nous ce que vous avez filmé. On vous répond sous ${FAITS.delaiDevis} avec un devis gratuit, et vous décidez ensuite — ou pas.`,
+} = Astro.props;
+---
+<section class="devis-bande" aria-labelledby="devis-bande-titre">
+  <div class="page devis-bande__in">
+    <div class="devis-bande__mot">
+      <h2 id="devis-bande-titre">{titre}</h2>
+      <p class="doux">{texte}</p>
+    </div>
+    <div class="devis-bande__actions">
+      <a class="btn btn--plein" href="/devis">
+        Demander mon devis
+        <Icone nom="fleche" taille={17} />
+      </a>
+      <div class="devis-bande__secondaires">
+        <a href={CONTACT_WHATSAPP_URL} rel="noopener noreferrer" target="_blank">
+          <Icone nom="whatsapp" taille={16} /> WhatsApp
+        </a>
+        <a href={`mailto:${CONTACT.email}`}>
+          <Icone nom="mail" taille={16} /> Email
+        </a>
+      </div>
+      <p class="devis-bande__note">Gratuit, sans engagement, réponse sous {FAITS.delaiDevis}.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .devis-bande {
+    padding-block: var(--e8);
+    background: var(--papier-fonce);
+    border-top: 1px solid var(--trait);
+  }
+  .devis-bande__in { display: grid; gap: var(--e6); }
+  .devis-bande__mot p { max-width: 34rem; margin-top: var(--e3); }
+  .devis-bande__actions { display: grid; gap: var(--e4); justify-items: start; }
+  .devis-bande__secondaires { display: flex; flex-wrap: wrap; gap: var(--e5); }
+  .devis-bande__secondaires a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: var(--t-sm);
+    font-weight: 500;
+    color: var(--encre-doux);
+    text-decoration: none;
+    border-bottom: 1px solid var(--trait);
+    padding-bottom: 2px;
+    transition: color 0.3s var(--ease), border-color 0.3s var(--ease);
+  }
+  .devis-bande__secondaires a:hover { color: var(--ambre); border-bottom-color: var(--ambre); }
+  .devis-bande__note { font-size: var(--t-xs); color: var(--encre-doux); }
+
+  @media (min-width: 52rem) {
+    .devis-bande__in { grid-template-columns: 1.15fr 1fr; align-items: center; gap: var(--e8); }
+    .devis-bande__actions { justify-items: end; text-align: right; }
+    .devis-bande__secondaires { justify-content: flex-end; }
+  }
+</style>

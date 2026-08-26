@@ -1,0 +1,8 @@
+---
+/** Coin de photo — le petit onglet qui tient le tirage dans l'album. */
+interface Props { class?: string; }
+const { class: klass = '' } = Astro.props;
+---
+<svg class={`coin ${klass}`} viewBox="0 0 15 15" aria-hidden="true" focusable="false">
+  <path d="M0 0h15L0 15z" fill="currentColor" />
+</svg>

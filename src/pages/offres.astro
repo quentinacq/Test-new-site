@@ -1,0 +1,193 @@
+---
+import Base from '../layouts/Base.astro';
+import BandeDevis from '../components/BandeDevis.astro';
+import Faq from '../components/Faq.astro';
+import Icone from '../components/Icone.astro';
+import { FAITS, FORMATS } from '../data/site.js';
+
+const COMPRIS = [
+  'Le tri et le dérushage de tout ce que vous envoyez',
+  'Le montage et le rythme du film',
+  'L\'étalonnage des images et le nettoyage du son',
+  'Le choix de la musique et le mixage',
+  'Les sous-titres si le format en demande',
+  'L\'export aux formats dont vous avez besoin',
+];
+---
+<Base
+  titre="Offres et tarifs"
+  description={`Montage vidéo à partir de ${FAITS.prixDepart} €, livré en ${FAITS.delaiLivraison}. Devis gratuit sous ${FAITS.delaiDevis}, sans engagement. Ce qui est compris dans un montage Studio Bobine.`}
+>
+  <section class="tete">
+    <div class="page">
+      <h1 class="display">À partir de {FAITS.prixDepart} €,<br />livré en {FAITS.delaiLivraison}.</h1>
+      <p class="tete__sous">
+        Il n'y a pas de grille à décoder ni de forfait à choisir à l'aveugle. Le prix d'un
+        montage dépend de trois choses : la durée du film final, le volume de rushs à
+        traiter, et le format demandé. Le devis vous donne le chiffre exact — gratuitement,
+        et avant tout engagement.
+      </p>
+    </div>
+  </section>
+
+  <section class="bande bande--creme">
+    <div class="page tarif">
+      <div class="tarif__mot">
+        <h2 class="titre-bande">Ce qui est compris dans un montage</h2>
+        <p class="doux">
+          Quel que soit le format, le travail est le même : quelqu'un regarde l'intégralité
+          de vos images et en fait un film. Rien de tout ceci n'est une option à cocher.
+        </p>
+        <ul class="compris">
+          {COMPRIS.map((c) => (
+            <li>
+              <Icone nom="fleche" taille={15} />
+              <span>{c}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <aside class="carte-prix" aria-labelledby="carte-prix-titre">
+        <h3 id="carte-prix-titre">En résumé</h3>
+        <dl class="bulletin">
+          <div><dt>Montage</dt><dd class="chiffre">dès {FAITS.prixDepart} €</dd></div>
+          <div><dt>Livraison</dt><dd class="chiffre">{FAITS.delaiLivraison}</dd></div>
+          <div><dt>Devis</dt><dd class="chiffre">gratuit, sous {FAITS.delaiDevis}</dd></div>
+          <div><dt>Engagement</dt><dd>aucun</dd></div>
+          <div><dt>Logiciel</dt><dd>aucun à installer</dd></div>
+          <div><dt>Suivi</dt><dd>un monteur dédié</dd></div>
+        </dl>
+        <a class="btn btn--plein carte-prix__cta" href="/devis">
+          Obtenir mon prix exact <Icone nom="fleche" taille={17} />
+        </a>
+        <p class="carte-prix__note">
+          Le devis est gratuit et sans engagement : vous n'avez rien à régler pour connaître
+          le prix de votre film.
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="bande">
+    <div class="page">
+      <h2 class="titre-bande">Ce qui fait varier le prix</h2>
+      <p class="plomb doux">
+        Trois variables, annoncées d'avance, pour qu'aucun devis ne soit une surprise.
+      </p>
+      <dl class="variables">
+        <div>
+          <dt>La durée du film final</dt>
+          <dd class="doux">Un Reel de 45 secondes et un film de voyage de dix minutes ne demandent pas le même travail de narration.</dd>
+        </div>
+        <div>
+          <dt>Le volume de rushs</dt>
+          <dd class="doux">Deux heures d'images ou vingt-deux : le dérushage est la partie la plus longue du montage.</dd>
+        </div>
+        <div>
+          <dt>Le format demandé</dt>
+          <dd class="doux">Un seul film, ou plusieurs déclinaisons verticales et horizontales tirées des mêmes rushs.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="bande bande--fonce">
+    <div class="page">
+      <h2 class="titre-bande">Ce qu'on monte</h2>
+      <ul class="familles">
+        {FORMATS.map((f) => (
+          <li>
+            <h3>{f.nom}</h3>
+            <p class="doux">{f.resume}</p>
+            <a class="lien-fleche" href={`/realisations#${f.slug}`}>Voir des exemples</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="bande" id="faq">
+    <div class="page questions">
+      <h2 class="titre-bande">Toutes les questions</h2>
+      <Faq />
+    </div>
+  </section>
+
+  <BandeDevis
+    titre="Un devis vous coûte zéro euro et cinq minutes."
+    texte="Décrivez ce que vous avez filmé et la durée que vous imaginez. On s'occupe du reste."
+  />
+</Base>
+
+<style>
+  .tete { padding-block: var(--e8) var(--e7); }
+  .tete__sous { max-width: 36rem; margin-top: var(--e5); font-size: 1.08rem; color: var(--encre-doux); }
+
+  .tarif { display: grid; gap: var(--e7); align-items: start; }
+  .tarif__mot > p { max-width: 32rem; margin-top: var(--e4); }
+  .compris { list-style: none; padding: 0; margin-top: var(--e6); display: grid; gap: var(--e3); }
+  .compris li { display: grid; grid-template-columns: auto 1fr; gap: 0.7rem; align-items: start; font-size: var(--t-sm); }
+  .compris svg { color: var(--ambre); margin-top: 0.35rem; }
+
+  .carte-prix {
+    padding: var(--e5);
+    background: var(--papier);
+    border: 1px solid var(--trait-fort);
+    border-radius: var(--rayon);
+    box-shadow: var(--ombre-lift);
+  }
+  .carte-prix h3 {
+    font-family: var(--f-sans);
+    font-size: var(--t-xs);
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--encre-doux);
+    margin-bottom: var(--e4);
+  }
+  .carte-prix__cta { width: 100%; margin-top: var(--e5); }
+  .carte-prix__note { margin-top: var(--e3); font-size: var(--t-xs); color: var(--encre-doux); }
+
+  .bulletin > div {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    padding-bottom: var(--e3);
+    margin-bottom: var(--e3);
+    border-bottom: 1px dotted var(--trait-fort);
+  }
+  .bulletin > div:last-child { border-bottom: 0; margin-bottom: 0; }
+  .bulletin dt { flex: none; font-size: var(--t-sm); color: var(--encre-doux); }
+  .bulletin dd {
+    margin-left: auto;
+    text-align: right;
+    font-family: var(--f-display);
+    font-size: 1.02rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+
+  .variables { margin-top: var(--e7); display: grid; gap: var(--e5); }
+  .variables > div { padding-top: var(--e4); border-top: 1px solid var(--trait); }
+  .variables dt {
+    font-family: var(--f-display);
+    font-size: 1.08rem;
+    font-weight: 600;
+    letter-spacing: -0.018em;
+    margin-bottom: var(--e2);
+  }
+  .variables dd { margin: 0; font-size: var(--t-sm); max-width: 26rem; }
+
+  .familles { list-style: none; padding: 0; margin-top: var(--e6); display: grid; gap: var(--e6); }
+  .familles li { padding-top: var(--e4); border-top: 1px solid var(--trait); }
+  .familles h3 { margin-bottom: var(--e2); font-size: 1.05rem; }
+  .familles p { font-size: var(--t-sm); margin-bottom: var(--e3); }
+
+  @media (min-width: 56rem) {
+    .tarif { grid-template-columns: 1.25fr 0.75fr; gap: var(--e8); }
+    .variables { grid-template-columns: repeat(3, 1fr); gap: var(--e6); }
+    .familles { grid-template-columns: repeat(3, 1fr); gap: var(--e6); }
+  }
+  @media (min-width: 56rem) { .carte-prix { position: sticky; top: 7rem; } }
+</style>

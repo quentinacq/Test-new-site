@@ -1,0 +1,213 @@
+---
+import Base from '../layouts/Base.astro';
+import Icone from '../components/Icone.astro';
+import { FAITS, FORMATS, CONTACT, CONTACT_WHATSAPP_URL, FORMULAIRE_ACTION } from '../data/site.js';
+
+/* Sans point de collecte configuré, on retombe sur un envoi par email :
+   le formulaire reste utilisable au lieu d'échouer en silence. */
+const action = FORMULAIRE_ACTION || `mailto:${CONTACT.email}`;
+const methode = FORMULAIRE_ACTION ? 'POST' : 'post';
+const encodage = FORMULAIRE_ACTION ? undefined : 'text/plain';
+
+const DUREES = ['Moins d\'une minute', '1 à 3 minutes', '3 à 6 minutes', '6 à 10 minutes', 'Plus de 10 minutes', 'Je ne sais pas encore'];
+const VOLUMES = ['Moins d\'une heure', '1 à 5 heures', '5 à 10 heures', 'Plus de 10 heures', 'Je ne sais pas'];
+---
+<Base
+  titre="Demander un devis gratuit"
+  description={`Décrivez votre projet de montage : réponse sous ${FAITS.delaiDevis} avec un devis gratuit et sans engagement. Montage à partir de ${FAITS.prixDepart} €, livré en ${FAITS.delaiLivraison}.`}
+>
+  <section class="devis">
+    <div class="page devis__in">
+      <!-- ————— Colonne parole ————— -->
+      <div class="devis__mot">
+        <h1>Parlez-nous de vos images.</h1>
+        <p class="devis__sous">
+          Quelques lignes suffisent. On vous répond sous {FAITS.delaiDevis} avec un devis
+          gratuit et sans engagement — vous saurez le prix avant d'avoir à décider quoi que
+          ce soit.
+        </p>
+
+        <ul class="rassure">
+          <li><Icone nom="horloge" taille={18} /><span>Réponse sous {FAITS.delaiDevis}, devis gratuit</span></li>
+          <li><Icone nom="film" taille={18} /><span>Montage dès {FAITS.prixDepart} €, livré en {FAITS.delaiLivraison}</span></li>
+          <li><Icone nom="monteur" taille={18} /><span>Un monteur dédié vous répond directement</span></li>
+          <li><Icone nom="echange" taille={18} /><span>Aucun engagement, aucun logiciel à installer</span></li>
+        </ul>
+
+        <div class="autres">
+          <h2>Vous préférez écrire ailleurs&nbsp;?</h2>
+          <p class="doux">Les deux arrivent au même endroit, et donnent la même réponse.</p>
+          <div class="autres__liens">
+            <a class="btn btn--trait" href={CONTACT_WHATSAPP_URL} rel="noopener noreferrer" target="_blank">
+              <Icone nom="whatsapp" taille={17} /> WhatsApp
+            </a>
+            <a class="btn btn--trait" href={`mailto:${CONTACT.email}`}>
+              <Icone nom="mail" taille={17} /> {CONTACT.email}
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ————— Colonne formulaire ————— -->
+      <form class="form" action={action} method={methode} enctype={encodage} novalidate={false}>
+        <p class="form__intro">
+          Les champs marqués d'un <abbr title="obligatoire">*</abbr> sont nécessaires pour
+          vous répondre.
+        </p>
+
+        <div class="champ">
+          <label for="nom">Votre prénom <abbr title="obligatoire">*</abbr></label>
+          <input id="nom" name="prenom" type="text" required autocomplete="given-name" placeholder="Camille" />
+        </div>
+
+        <div class="duo">
+          <div class="champ">
+            <label for="email">Email <abbr title="obligatoire">*</abbr></label>
+            <input id="email" name="email" type="email" required autocomplete="email" placeholder="camille@exemple.fr" />
+            <p class="champ__erreur">Vérifiez cette adresse : c'est là qu'arrivera le devis.</p>
+          </div>
+          <div class="champ">
+            <label for="tel">Téléphone <span class="champ__opt">(facultatif)</span></label>
+            <input id="tel" name="telephone" type="tel" autocomplete="tel" placeholder="06 12 34 56 78" />
+          </div>
+        </div>
+
+        <div class="champ">
+          <label for="type">Quel type de projet&nbsp;?</label>
+          <select id="type" name="type_de_projet">
+            {FORMATS.map((f) => <option value={f.nom}>{f.nom}</option>)}
+            <option value="Autre / je ne sais pas">Autre, ou je ne sais pas encore</option>
+          </select>
+        </div>
+
+        <div class="duo">
+          <div class="champ">
+            <label for="duree">Durée du film souhaitée</label>
+            <select id="duree" name="duree_souhaitee">
+              {DUREES.map((d) => <option value={d}>{d}</option>)}
+            </select>
+          </div>
+          <div class="champ">
+            <label for="volume">Combien de rushs&nbsp;?</label>
+            <select id="volume" name="volume_de_rushs">
+              {VOLUMES.map((v) => <option value={v}>{v}</option>)}
+            </select>
+          </div>
+        </div>
+
+        <div class="champ">
+          <label for="message">Racontez-nous ce que vous avez filmé <abbr title="obligatoire">*</abbr></label>
+          <textarea id="message" name="message" rows="5" required
+            placeholder="Trois semaines au Japon en janvier, filmées au téléphone et avec une petite caméra. J'aimerais un film qu'on puisse montrer à la famille."></textarea>
+          <p class="champ__aide">
+            Le ton que vous voulez, l'occasion, une date de livraison si vous en avez une :
+            tout ce que vous ajoutez rend le devis plus juste.
+          </p>
+        </div>
+
+        <div class="champ champ--case">
+          <input id="accord" name="accord" type="checkbox" required />
+          <label for="accord">
+            J'accepte que Studio Bobine utilise ces informations pour me répondre.
+            <abbr title="obligatoire">*</abbr>
+          </label>
+        </div>
+
+        <button class="btn btn--plein form__envoi" type="submit">
+          Envoyer ma demande <Icone nom="fleche" taille={17} />
+        </button>
+
+        <p class="form__note">
+          Gratuit, sans engagement. Réponse sous {FAITS.delaiDevis}.
+        </p>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .devis { padding-block: var(--e8) var(--e9); }
+  .devis__in { display: grid; gap: var(--e8); align-items: start; }
+  .devis__mot h1 { font-size: var(--t-h1); }
+  .devis__sous { max-width: 32rem; margin-top: var(--e5); font-size: 1.06rem; color: var(--encre-doux); }
+
+  .rassure { list-style: none; padding: 0; margin-top: var(--e6); display: grid; gap: var(--e3); }
+  .rassure li { display: grid; grid-template-columns: auto 1fr; gap: 0.75rem; align-items: center; font-size: var(--t-sm); }
+  .rassure svg { color: var(--ambre); }
+
+  .autres { margin-top: var(--e7); padding-top: var(--e5); border-top: 1px solid var(--trait); }
+  .autres h2 { font-size: 1.15rem; margin-bottom: var(--e2); }
+  .autres p { font-size: var(--t-sm); }
+  .autres__liens { display: flex; flex-wrap: wrap; gap: var(--e3); margin-top: var(--e4); }
+
+  /* ————— Formulaire ————— */
+  .form {
+    padding: var(--e5);
+    background: var(--papier-creme);
+    border: 1px solid var(--trait);
+    border-radius: var(--rayon);
+    box-shadow: var(--ombre-lift);
+    display: grid;
+    gap: var(--e5);
+  }
+  .form__intro { font-size: var(--t-xs); color: var(--encre-doux); }
+  abbr { color: var(--ambre); text-decoration: none; border: 0; }
+
+  .duo { display: grid; gap: var(--e5); }
+  .champ { display: grid; gap: 0.4rem; }
+  .champ label { font-size: var(--t-sm); font-weight: 600; }
+  .champ__opt { font-weight: 400; color: var(--encre-doux); }
+
+  input[type='text'], input[type='email'], input[type='tel'], select, textarea {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.7rem 0.85rem;
+    font-size: 1rem;
+    color: var(--encre);
+    background: var(--papier);
+    border: 1px solid var(--trait-fort);
+    border-radius: var(--rayon);
+    box-shadow: var(--ombre-creuse);
+    transition: border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
+  }
+  textarea { min-height: 8rem; resize: vertical; line-height: 1.6; }
+  select { appearance: none; cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 16 16' fill='none' stroke='%23574E43' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M3 6l5 5 5-5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.9rem center;
+    padding-right: 2.4rem;
+  }
+  ::placeholder { color: #7C7266; opacity: 1; }
+
+  input:hover, select:hover, textarea:hover { border-color: var(--trait-ambre); }
+  input:focus-visible, select:focus-visible, textarea:focus-visible {
+    border-color: var(--ambre);
+    box-shadow: 0 0 0 3px var(--ambre-voile);
+    outline: none;
+  }
+
+  /* État d'erreur : seulement après une vraie saisie de l'utilisateur. */
+  .champ__erreur { display: none; font-size: var(--t-xs); color: var(--rouge); }
+  input:user-invalid, textarea:user-invalid { border-color: var(--rouge); }
+  input:user-invalid ~ .champ__erreur { display: block; }
+  .champ__aide { font-size: var(--t-xs); color: var(--encre-doux); }
+
+  .champ--case { grid-template-columns: auto 1fr; align-items: start; gap: 0.7rem; }
+  .champ--case input {
+    width: 1.15rem;
+    height: 1.15rem;
+    min-height: 0;
+    margin-top: 0.25rem;
+    box-shadow: none;
+  }
+  .champ--case label { font-weight: 400; font-size: var(--t-sm); line-height: 1.5; }
+
+  .form__envoi { width: 100%; margin-top: var(--e2); }
+  .form__note { font-size: var(--t-xs); color: var(--encre-doux); text-align: center; }
+
+  @media (min-width: 34rem) { .duo { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 62rem) {
+    .devis__in { grid-template-columns: 0.95fr 1.05fr; gap: var(--e8); }
+    .form { padding: var(--e6); }
+  }
+</style>

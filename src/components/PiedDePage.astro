@@ -1,0 +1,111 @@
+---
+import Marque from './Marque.astro';
+import Icone from './Icone.astro';
+import { NAV, FORMATS, CONTACT, CONTACT_WHATSAPP_URL, FAITS } from '../data/site.js';
+const annee = new Date().getFullYear();
+---
+<footer class="pied">
+  <div class="page">
+    <div class="pied__haut">
+      <div class="pied__marque">
+        <a class="marque" href="/" aria-label="Studio Bobine — accueil">
+          <Marque taille={28} />
+          <span class="marque__mot">Studio&nbsp;Bobine</span>
+        </a>
+        <p class="doux">
+          Studio de montage vidéo à distance. Vous envoyez vos rushs,
+          un monteur dédié en fait un film. À partir de {FAITS.prixDepart} €,
+          livré en {FAITS.delaiLivraison}.
+        </p>
+      </div>
+
+      <nav class="pied__col" aria-labelledby="pied-nav">
+        <h2 id="pied-nav">Le site</h2>
+        <ul>
+          {NAV.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+          <li><a href="/devis">Devis gratuit</a></li>
+        </ul>
+      </nav>
+
+      <nav class="pied__col" aria-labelledby="pied-formats">
+        <h2 id="pied-formats">Ce qu'on monte</h2>
+        <ul>
+          {FORMATS.map((f) => (
+            <li><a href={`/realisations#${f.slug}`}>{f.nom}</a></li>
+          ))}
+        </ul>
+      </nav>
+
+      <div class="pied__col">
+        <h2>Nous écrire</h2>
+        <ul>
+          <li>
+            <a href={CONTACT_WHATSAPP_URL} rel="noopener noreferrer" target="_blank">
+              <Icone nom="whatsapp" taille={15} /> WhatsApp
+            </a>
+          </li>
+          <li>
+            <a href={`mailto:${CONTACT.email}`}><Icone nom="mail" taille={15} /> {CONTACT.email}</a>
+          </li>
+          <li><a href="/devis"><Icone nom="envoi" taille={15} /> Formulaire de devis</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pied__bas">
+      <p>© {annee} Studio Bobine</p>
+      <p class="doux">Plus de {FAITS.videosLivrees} vidéos livrées.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .pied {
+    padding-block: var(--e8) var(--e6);
+    background: var(--papier);
+    border-top: 1px solid var(--trait);
+  }
+  .pied__haut { display: grid; gap: var(--e7); }
+  .pied__marque p { max-width: 26rem; margin-top: var(--e4); font-size: var(--t-sm); }
+  .marque { display: inline-flex; align-items: center; gap: 0.55rem; color: var(--encre); text-decoration: none; }
+  .marque svg { color: var(--ambre); }
+  .marque__mot {
+    font-family: var(--f-display);
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+  }
+  .pied__col h2 {
+    font-family: var(--f-sans);
+    font-size: var(--t-xs);
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--encre-doux);
+    margin-bottom: var(--e4);
+  }
+  .pied__col ul { list-style: none; padding: 0; display: grid; gap: 0.55rem; }
+  .pied__col a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: var(--t-sm);
+    color: var(--encre);
+    text-decoration: none;
+    transition: color 0.3s var(--ease);
+  }
+  .pied__col a:hover { color: var(--ambre); text-decoration: underline; }
+  .pied__bas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--e3);
+    margin-top: var(--e7);
+    padding-top: var(--e5);
+    border-top: 1px solid var(--trait);
+    font-size: var(--t-xs);
+    color: var(--encre-doux);
+  }
+  @media (min-width: 40rem) { .pied__haut { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 64rem) { .pied__haut { grid-template-columns: 1.6fr 1fr 1fr 1.2fr; gap: var(--e6); } }
+</style>

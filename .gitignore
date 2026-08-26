@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+*.log
+
+# Impeccable : réglage machine, jamais partagé
+.impeccable/config.local.json
+captures/

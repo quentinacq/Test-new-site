@@ -1,0 +1,151 @@
+---
+import Base from '../layouts/Base.astro';
+import Itineraire from '../components/Itineraire.astro';
+import BandeDevis from '../components/BandeDevis.astro';
+import Faq from '../components/Faq.astro';
+import Icone from '../components/Icone.astro';
+import Tirage from '../components/Tirage.astro';
+import { FAITS } from '../data/site.js';
+
+const OBJECTIONS = [
+  {
+    icone: 'valise',
+    q: "« Je ne sais pas envoyer des fichiers aussi lourds. »",
+    r: "Vous n'avez pas besoin de le savoir. On vous envoie un lien, vous déposez vos fichiers dedans depuis votre téléphone ou votre ordinateur, et c'est réglé.",
+  },
+  {
+    icone: 'boussole',
+    q: "« Mes rushs sont un désastre, il y a de tout. »",
+    r: "C'est la matière normale du métier. Le tri fait partie du montage : envoyez tout, y compris les plans que vous jugez ratés.",
+  },
+  {
+    icone: 'monteur',
+    q: "« Je ne veux pas parler à un service client. »",
+    r: "Vous n'en aurez pas. Un monteur dédié suit votre projet et vous lui parlez directement, du devis à la livraison.",
+  },
+  {
+    icone: 'coeur',
+    q: "« Ce sont des images personnelles. »",
+    r: "On le sait, c'est le cœur du travail. Vos fichiers servent à monter votre film, et à rien d'autre.",
+  },
+];
+---
+<Base
+  titre="La méthode"
+  description={`Comment fonctionne Studio Bobine : vous envoyez vos rushs, devis gratuit sous ${FAITS.delaiDevis}, un monteur dédié monte votre film, livré en ${FAITS.delaiLivraison}. Aucun logiciel à installer.`}
+>
+  <section class="tete">
+    <div class="page tete__in">
+      <div>
+        <h1 class="display">Vous envoyez.<br />Quelqu'un s'en occupe.</h1>
+        <p class="tete__sous">
+          Tout se passe à distance, sans logiciel à installer et sans compétence technique
+          de votre côté. Voici précisément ce qui se passe entre le moment où vous nous
+          écrivez et celui où vous regardez votre film.
+        </p>
+      </div>
+      <div class="tete__print"><Tirage scene="route" incline={-2} /></div>
+    </div>
+  </section>
+
+  <section class="bande bande--creme">
+    <div class="page etapes-bloc">
+      <h2 class="titre-bande">Les quatre étapes</h2>
+      <Itineraire />
+    </div>
+  </section>
+
+  <section class="bande">
+    <div class="page">
+      <h2 class="titre-bande">Ce qui inquiète, et pourquoi ça ne devrait pas</h2>
+      <p class="plomb doux">
+        Ce sont les quatre phrases qui reviennent le plus souvent dans les premiers messages
+        qu'on reçoit.
+      </p>
+      <ul class="objections">
+        {OBJECTIONS.map((o, i) => (
+          <li data-monte style={`--retard:${i * 70}ms`}>
+            <span class="objections__marque" aria-hidden="true"><Icone nom={o.icone} taille={19} /></span>
+            <h3>{o.q}</h3>
+            <p class="doux">{o.r}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="bande bande--fonce">
+    <div class="page prepa">
+      <div>
+        <h2 class="titre-bande">Ce qu'il nous faut de votre côté</h2>
+        <p class="doux">
+          Trois choses, et aucune n'est technique. Le reste, c'est notre travail.
+        </p>
+      </div>
+      <ol class="prepa__liste">
+        <li>
+          <h3>Vos fichiers, tels quels</h3>
+          <p class="doux">Téléphone, appareil photo, drone, GoPro, et même des vidéos de plusieurs années différentes.</p>
+        </li>
+        <li>
+          <h3>Une idée de la durée voulue</h3>
+          <p class="doux">Une minute pour un Reel, dix pour un film de voyage. Approximatif suffit — on en discute ensemble.</p>
+        </li>
+        <li>
+          <h3>Ce que vous voulez qu'on ressente</h3>
+          <p class="doux">Drôle, calme, nerveux, nostalgique. Une phrase suffit à orienter tout le montage.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="bande">
+    <div class="page questions">
+      <h2 class="titre-bande">Questions fréquentes sur le déroulé</h2>
+      <Faq combien={4} />
+      <a class="lien-fleche" href="/offres#faq">Toutes les questions <Icone nom="fleche" taille={16} /></a>
+    </div>
+  </section>
+
+  <BandeDevis
+    titre="Prêt à envoyer vos rushs ?"
+    texte={`Décrivez votre projet en quelques lignes. Devis gratuit et sans engagement, réponse sous ${FAITS.delaiDevis}.`}
+  />
+</Base>
+
+<style>
+  .tete { padding-block: var(--e8) var(--e7); }
+  .tete__in { display: grid; gap: var(--e7); align-items: center; }
+  .tete__sous { max-width: 34rem; margin-top: var(--e5); font-size: 1.08rem; color: var(--encre-doux); }
+  @media (min-width: 62rem) { .tete__in { grid-template-columns: 1.15fr 0.85fr; gap: var(--e8); } }
+
+  .etapes-bloc { max-width: 46rem; }
+
+  .objections { list-style: none; padding: 0; margin-top: var(--e7); display: grid; gap: var(--e6); }
+  .objections li { padding-top: var(--e4); border-top: 1px solid var(--trait); }
+  .objections__marque { display: block; color: var(--ambre); margin-bottom: var(--e3); }
+  .objections h3 {
+    font-size: 1.08rem;
+    font-weight: 500;
+    font-variation-settings: 'SOFT' 50, 'WONK' 0;
+    color: var(--encre);
+    margin-bottom: var(--e2);
+  }
+  .objections p { font-size: var(--t-sm); max-width: 30rem; }
+  @media (min-width: 46rem) { .objections { grid-template-columns: 1fr 1fr; gap: var(--e6) var(--e7); } }
+
+  .prepa { display: grid; gap: var(--e6); align-items: start; }
+  .prepa > div p { max-width: 28rem; margin-top: var(--e3); }
+  .prepa__liste { list-style: none; padding: 0; display: grid; gap: var(--e5); counter-reset: p; }
+  .prepa__liste li {
+    padding: var(--e5);
+    background: var(--papier-creme);
+    border: 1px solid var(--trait);
+    border-radius: var(--rayon);
+  }
+  .prepa__liste h3 { margin-bottom: var(--e2); font-size: 1.02rem; }
+  .prepa__liste p { font-size: var(--t-sm); }
+  @media (min-width: 56rem) { .prepa { grid-template-columns: 0.8fr 1.2fr; gap: var(--e8); } }
+
+  .questions .lien-fleche { margin-top: var(--e6); }
+</style>

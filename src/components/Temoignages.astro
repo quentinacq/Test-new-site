@@ -1,0 +1,52 @@
+---
+import { TEMOIGNAGES } from '../data/contenu.js';
+interface Props { combien?: number; }
+const { combien = TEMOIGNAGES.length } = Astro.props;
+const liste = TEMOIGNAGES.slice(0, combien);
+---
+<ul class="avis">
+  {liste.map((t, i) => (
+    <li class="avis__item" data-monte style={`--retard:${i * 70}ms`}>
+      <figure>
+        <blockquote><p>{t.texte}</p></blockquote>
+        <figcaption>
+          <span class="avis__qui">{t.qui}</span>
+          <span class="avis__quoi doux">{t.quoi}</span>
+        </figcaption>
+      </figure>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .avis { list-style: none; padding: 0; display: grid; gap: var(--e5); }
+  .avis__item {
+    padding: var(--e5) var(--e5) var(--e4);
+    background: var(--papier-creme);
+    border: 1px solid var(--trait);
+    border-radius: var(--rayon);
+    box-shadow: var(--ombre-print);
+  }
+  blockquote p {
+    font-family: var(--f-display);
+    font-size: 1.06rem;
+    font-variation-settings: 'SOFT' 40, 'WONK' 0;
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: -0.012em;
+  }
+  blockquote p::before { content: '« '; color: var(--ambre); }
+  blockquote p::after { content: ' »'; color: var(--ambre); }
+  figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin-top: var(--e4);
+    padding-top: var(--e3);
+    border-top: 1px solid var(--trait);
+    font-size: var(--t-xs);
+  }
+  .avis__qui { font-weight: 600; }
+  @media (min-width: 44rem) { .avis { grid-template-columns: 1fr 1fr; } }
+</style>
